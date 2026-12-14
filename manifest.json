@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Comment Scraper",
+  "version": "1.0.6",
+  "description": "Scrape YouTube comments and replies in newest-first order.",
+  "permissions": [
+    "downloads",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://youtube.com/*",
+    "https://m.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": [
+        "content-scripts/youtube-scraper.js"
+      ],
+      "css": [
+        "content-scripts/style.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "YouTube Comment Scraper",
+    "default_popup": "popup/popup.html"
+  }
+}

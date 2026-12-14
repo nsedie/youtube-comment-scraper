@@ -1,0 +1,8 @@
+/.chrome-validation-profile/
+/dist/
+*.pem
+*.crx
+.env
+.env.*
+Thumbs.db
+.DS_Store

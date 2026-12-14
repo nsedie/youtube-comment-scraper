@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTube Comment Scraper</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="hero">
+        <p class="eyebrow">Extension</p>
+        <h1>YouTube Comment Scraper</h1>
+        <p class="subtitle" id="page-status">Checking the current tab...</p>
+      </header>
+
+      <section class="card">
+        <label class="field">
+          <span>Max top-level comments</span>
+          <input id="limit" type="number" min="1" step="100" placeholder="All available comments" />
+          <small class="field-note">Leave blank to collect all comments available from YouTube.</small>
+        </label>
+
+        <label class="toggle">
+          <input id="includeReplies" type="checkbox" checked />
+          <span>Include replies and reply pagination</span>
+        </label>
+
+        <div class="sort-note"><strong>Sort:</strong> Newest first</div>
+
+        <button id="scrape-button" class="button button-primary">Scrape comments</button>
+        <button id="stop-button" class="button button-stop" hidden>Stop scraping</button>
+
+        <div class="stats">
+          <div>
+            <span class="stats-label">Status</span>
+            <strong id="status-value">Idle</strong>
+          </div>
+          <div>
+            <span class="stats-label">Comments</span>
+            <strong id="count-value">0</strong>
+          </div>
+        </div>
+
+        <div class="stats stats-secondary">
+          <div>
+            <span class="stats-label">Top-level</span>
+            <strong id="top-level-value">0</strong>
+          </div>
+          <div>
+            <span class="stats-label">Replies</span>
+            <strong id="replies-value">0</strong>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="copy-json" class="button">Copy JSON</button>
+          <button id="copy-csv" class="button">Copy CSV</button>
+          <button id="download-json" class="button">Download JSON</button>
+          <button id="download-csv" class="button">Download CSV UTF-8</button>
+          <button id="download-xlsx" class="button">Download XLSX</button>
+        </div>
+      </section>
+
+      <section class="card settings">
+        <h2>Settings</h2>
+        <label class="toggle">
+          <input id="cache" type="checkbox" />
+          <span>Cache results by video</span>
+        </label>
+        <label class="field">
+          <span>Clear cache around this storage limit (MB)</span>
+          <input id="autoClear" type="number" min="25" max="5000" step="25" value="200" />
+        </label>
+        <button id="clear-cache" class="button button-secondary">Clear cached results</button>
+      </section>
+    </main>
+
+    <script src="../vendor/xlsx.full.min.js"></script>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
